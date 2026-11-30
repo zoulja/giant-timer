@@ -11,6 +11,7 @@ js/schedule.js        PURE: calcSchedule, phaseAt, fmt (MM:SS), fmtRest (Xм Yс
 js/timer.js           PURE: createRun, elapsedSec, pause, resume (operate on `run` object)
 js/storage.js         load/save/defaults, pure parse(raw) with validation + MIGRATIONS, key giant-timer:v1
 js/signals.js         beep (Web Audio), vibrate, keepAwake (wake lock), unlockAudio
+js/log.js             makeEntry (PURE: one sheet row), flush(url, outbox) → delivered ids (fetch)
 js/presets.js         PRESETS list {id, name, progression, weeks, next, reps[3]}, presetById, CUSTOM
 js/ui.js              DOM widgets: FIELDS config, steppers w/ hold-repeat, list render, markRows,
                       confirmDialog (Promise), snackbar(text, onUndo)
@@ -24,17 +25,18 @@ tools/serve.mjs       dev-only zero-dep static server (correct MIME for .webmani
 tests/schedule.test.js   test cases, `run(log) → bool`; schedule.test.html runs them in browser
 tests/run.mjs         Node runner, exit code 1 on failure
 .gitattributes        LF everywhere, PNG binary
+docs/sheets-setup.md  Apps Script code + user setup for the Sheets log (REQ-LOG-*)
 docs/handoff.md       what to send and how a receiver sets up repo + Pages (REQ-META-13)
 .gitignore            ignores .local/ and OS junk
 .local/               git-ignored local workspace for Claude + sensitive/source files, never shipped
 ```
-Dependency direction: `app → ui, timer, schedule, storage, signals, presets`; `ui → schedule, signals`.
-Pure modules (`schedule`, `timer`, `presets`, `storage.parse`) have no DOM access and are testable in Node.
+Dependency direction: `app → ui, timer, schedule, storage, signals, presets, log`; `log → schedule`; `ui → schedule, signals`.
+Pure modules (`schedule`, `timer`, `presets`, `storage.parse`, `log.makeEntry`) have no DOM access and are testable in Node.
 
 ## State (persisted as-is)
 ```json
 {
-  "version": 2, "totalMin": 30, "week": 1, "activeDay": 0,
+  "version": 3, "totalMin": 30, "week": 1, "activeDay": 0,
   "presetId": "custom", "progression": "reps",
   "days": [
     { "name": "День 1", "reps": 5, "sets": 10, "workSec": 40 },
@@ -42,16 +44,19 @@ Pure modules (`schedule`, `timer`, `presets`, `storage.parse`) have no DOM acces
     { "name": "День 3", "reps": 6, "sets": 9,  "workSec": 45 }
   ],
   "sound": true, "vibration": true,
-  "run": null
+  "run": null,
+  "weight": 20, "logUrl": "", "outbox": []
 }
 ```
 `days[].reps` is a number or a non-empty number array (ladder). `progression`: `reps` | `none`.
 `presetId` is any id from `presets.js` (unknown → treated as custom).
 `run = {dayIndex, startedAt, pausedAt, pausedTotalMs}`, all epoch ms (`Date.now()`, because
 `performance.now()` does not survive reloads). `startedAt` is in the future by 3000 ms at creation
-(lead-in). Non-persisted: `manualIndex` (tapped row), `last` (signal edge snapshot).
+(lead-in). Non-persisted: `manualIndex` (tapped row), `last` (signal edge snapshot), `done`
+(`{planned, sets}` of the open done screen).
+`outbox[]` entry: `{id: "<startedAt>-<dayIndex>", date: "YYYY-MM-DD", week, day: 1..3, reps: number|"3-4-5", sets, total, weight}`.
 Validation (after migration): version match, numeric totalMin/week, valid progression, exactly 3 days
-with reps (number|array) and numeric sets/workSec;
+with reps (number|array) and numeric sets/workSec, numeric weight, string logUrl, array outbox;
 otherwise defaults. `activeDay` clamped to 0..2.
 
 ## Algorithms
@@ -72,6 +77,9 @@ otherwise defaults. `activeDay` clamped to 0..2.
 - Undo (`withUndo(text, mutate)`): JSON snapshot before mutate; undo restores it but keeps the current
   `run`. Used by week-done and preset apply.
 - Highlighted row while running: prep → none; work/rest → current set; done → all done.
+- Sheet log: «В таблицу» → push `makeEntry` to `outbox`, reset run, `sendOutbox(true)`. `flush` POSTs
+  entries in order (`text/plain` JSON), stops at the first failure, returns delivered ids; app removes
+  them and snackbars «Записано в таблицу» / «Нет связи…». Undo snapshots never restore `outbox`.
 - Wake lock: `keepAwake(true)` on start/resume and on load with an unpaused run; `false` on
   pause/reset/finish. Module re-acquires on `visibilitychange` if still wanted.
 

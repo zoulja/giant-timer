@@ -1,5 +1,5 @@
 // Service worker: precache + cache-first. BUMP CACHE on every change to any file in FILES.
-const CACHE = 'giant-v2';
+const CACHE = 'giant-v3';
 const FILES = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const FILES = [
   './js/signals.js',
   './js/ui.js',
   './js/presets.js',
+  './js/log.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -2,6 +2,22 @@
 
 Newest first. Each entry: date, source, affected IDs.
 
+## 2026-12-01 (repo workflow)
+- User got collaborator access to the friend's repo; changes go straight to `main` → REQ-META-14.
+  Local folder linked to `origin` (git init + fetch, working tree kept).
+
+## 2026-12-01 (sheet log)
+- User: save workout stats to a permanent place, ideally their existing Google Sheet (columns
+  Дата, Неделя, День, Повторы, Подходов, Всего, Рабочий вес, Суммарный вес) → REQ-LOG-1..6, D-19, D-20,
+  `docs/sheets-setup.md`. Weight is a setting (same kettlebell for months); saving by a button on the
+  done screen. Ladders are low priority (user is on GIANT 1.2 for 2+ months): logged as text + exact
+  total, no extra UI. REQ-LATER-2 dropped (log lives in the sheet, chart is the sheet's own).
+- User + friend: weight stays an editable setting (not hardcoded) and is shown on the page → REQ-TIMER-1,
+  REQ-LOG-5 (timer line «… · 20 кг»).
+
+## 2026-11-30 (published)
+- App published by the friend at https://zoulja.github.io/giant-timer/ (handoff steps 1–3 done).
+
 ## 2026-11-30 (handoff to a friend)
 - User: pass the sources to a friend who commits them to their own repo → REQ-META-13,
   `docs/handoff.md`; repo/Pages steps in `status.md` now done by the receiver.

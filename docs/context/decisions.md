@@ -58,3 +58,13 @@ lose user data; migrations run in `parse()`.
 
 **D-18: Preset names use "GIANT" with attribution** (user's choice). Only rep numbers are copied;
 no text from the source.
+
+**D-19: Sheet log through the user's Apps Script web app, not the Sheets API.** The Sheets API from
+a static page needs a Google Cloud project, OAuth consent screen and sign-in; a bound script deployed
+as "Execute as me / Anyone" needs none of that, is free, and each user plugs in their own sheet.
+Trade-off: whoever knows the URL can append rows, so the URL stays out of the public repo and the
+script validates input. POST is `text/plain` to stay a CORS simple request (Apps Script cannot answer
+a preflight); the response is readable, so success is confirmed, and ids make retries idempotent.
+
+**D-20: Ladders in the sheet as text `3-4-5` + exact total in F.** Low priority for the user; costs
+no UI and keeps partial ladders correct, while plain days keep the sheet's `D*E` formula.

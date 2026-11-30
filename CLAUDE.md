@@ -23,3 +23,4 @@ requirements and design. They must be detailed enough to rebuild the app from sc
 2. Run tests: `node tests/run.mjs`.
 3. Keep all paths relative (`./…`): the app is served from the `/giant-timer/` sub-path.
 4. Update context files (see Hard rules), incl. `status.md` when state or next steps change. Split a context file per the policy in `INDEX.md`.
+5. Commit (English message) and push to `main` of `origin` only with the user's OK (REQ-META-14); Pages redeploys.

@@ -3,6 +3,7 @@ import { calcSchedule, phaseAt, fmt, fmtRest, repsAt, totalReps, fmtReps } from 
 import { PRESETS } from '../js/presets.js';
 import { parse, VERSION } from '../js/storage.js';
 import { createRun, elapsedSec, pause, resume } from '../js/timer.js';
+import { makeEntry } from '../js/log.js';
 
 export function run(log) {
   let fail = 0;
@@ -58,7 +59,17 @@ export function run(log) {
     days: [{ reps: 7, sets: 10, workSec: 40 }, { reps: 6, sets: 12, workSec: 35 }, { reps: 8, sets: 9, workSec: 45 }] };
   const m = parse(JSON.stringify(v1));
   ok(m.version === VERSION && m.week === 3 && m.progression === 'reps' && m.presetId === 'custom', 'migrate v1 → v2');
+  const v2 = { ...v1, version: 2, presetId: 'custom', progression: 'reps' };
+  const m3 = parse(JSON.stringify(v2));
+  ok(m3.week === 3 && m3.weight === 20 && m3.logUrl === '' && m3.outbox.length === 0, 'migrate v2 → v3 (log fields)');
   ok(parse('{broken').week === 1 && parse(null).version === VERSION, 'broken/missing → defaults');
+
+  // 10. Sheet log entry
+  const t0 = new Date(2026, 10, 30, 7, 15).getTime();
+  const e = makeEntry({ startedAt: t0, week: 2, dayIndex: 0, reps: 7, sets: 17, weight: 20 });
+  ok(e.date === '2026-11-30' && e.day === 1 && e.reps === 7 && e.sets === 17 && e.total === 119 && e.weight === 20, 'log entry, plain reps');
+  const l = makeEntry({ startedAt: t0, week: 1, dayIndex: 2, reps: [3, 4, 5], sets: 7, weight: 20 });
+  ok(l.reps === '3-4-5' && l.total === 27 && l.id !== e.id, 'log entry, partial ladder total is exact');
 
   log(fail ? `${fail} FAILED` : 'ALL PASSED');
   return fail === 0;

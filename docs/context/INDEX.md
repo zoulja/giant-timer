@@ -17,7 +17,7 @@ context files win.
 
 ## Requirement IDs
 `REQ-<AREA>-<n>`, never reused or renumbered. Areas: `META` (process), `SCHED`, `PROG`,
-`TIMER`, `SIG`, `STORE`, `PWA`, `UI`, `PRESET`, `TEST`, `LATER`. Status: `done` | `planned` | `dropped` (keep dropped items,
+`TIMER`, `SIG`, `STORE`, `PWA`, `UI`, `PRESET`, `LOG`, `TEST`, `LATER`. Status: `done` | `planned` | `dropped` (keep dropped items,
 with reason).
 
 ## Split policy (when the app grows)

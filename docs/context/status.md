@@ -3,25 +3,23 @@
 Snapshot of work in progress for handoff between sessions. Update when an item changes; delete
 items once done (their history lives in `changelog.md`).
 
-_Last updated: 2026-11-30._
+_Last updated: 2026-12-01._
 
 ## State
-- PoC + presets implemented; `node tests/run.mjs` passes.
-- No git repository yet (`git init` not done).
-- **Not verified in a real browser** (no browser automation was available): UI rendering, sound,
-  vibration, wake lock, SW install/offline. Only static checks done (tests, `node --check`,
-  all precached files served with 200).
+- PoC + presets + Google Sheets log (REQ-LOG-*) implemented; `node tests/run.mjs` passes.
+- **Published** by the friend (repo owner) on GitHub Pages: https://zoulja.github.io/giant-timer/
+  Repo https://github.com/zoulja/giant-timer (owner: the friend; the user is a collaborator).
+- This folder is a clone of it (`origin/main`); work flow per REQ-META-14 (commit + push to `main`,
+  Pages redeploys). Sheet log (`giant-v3`) pushed 2026-12-01.
+- Desktop Chrome check (2026-12-01, local server): done screen with sets stepper, «В таблицу» →
+  outbox on failure («Не отправлено: 1») → resend success with a mocked `ok`; no console errors.
+- **Not verified on a device**: sound, vibration, wake lock, SW install/offline.
 
 ## Next steps (agreed with the user)
-0. Sources are being handed to a friend who will own the repo: steps 1–3 are done by the friend
-   per `docs/handoff.md` (zip without `.local/`), with `<user>` = the friend's GitHub account.
-1. `git init`, branch `main`, first commit (`.local/` must stay ignored — verify with `git status`).
-2. User creates a **public** GitHub repo `giant-timer` (no `gh` CLI on the user's machine), then
-   `git remote add origin https://github.com/<user>/giant-timer.git` + `git push -u origin main`
-   (push only with the user's explicit OK).
-3. Settings → Pages → Deploy from branch `main`, `/ (root)`. App URL:
-   `https://<user>.github.io/giant-timer/`. The user's main site `https://<user>.github.io/` must not
-   change — a project repo guarantees that.
-4. Install on Android: Chrome → ⋮ → «Установить приложение». Then run acceptance checks on device:
+0. Sheet log: user sets up the Apps Script per
+   `docs/sheets-setup.md` (tab `Giant`), pastes the URL into settings, saves a test workout, checks:
+   row lands inside the sheet's table, date/dropdowns/formulas F,H correct, no duplicate on retry.
+   Not yet tested against a real Apps Script (reading the CORS response is expected to work).
+1. Install on Android: Chrome → ⋮ → «Установить приложение». Then run acceptance checks on device:
    signals, wake lock, background/reload correctness, airplane-mode launch (REQ-PWA-5).
-5. Manual browser pass over the UI (preset apply/undo, ladders, week done, done screen).
+2. Manual browser pass over the UI (preset apply/undo, ladders, week done, done screen).

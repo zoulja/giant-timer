@@ -91,10 +91,11 @@ export function confirmDialog(text, okLabel = 'OK') {
 }
 
 let snackTimer = null;
-/** Shows a snackbar with an "Отменить" action for `ms`. */
-export function snackbar(text, onUndo, ms = 5000) {
+/** Shows a snackbar for `ms`; with `onUndo` it also offers an "Отменить" action. */
+export function snackbar(text, onUndo = null, ms = 5000) {
   const bar = $('snackbar');
   $('snack-text').textContent = text;
+  $('snack-undo').hidden = !onUndo;
   bar.hidden = false;
   clearTimeout(snackTimer);
   const hide = () => { bar.hidden = true; $('snack-undo').onclick = null; };

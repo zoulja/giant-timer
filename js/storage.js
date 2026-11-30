@@ -1,6 +1,6 @@
 // Persistence: single localStorage key, defaults, versioned migration.
 export const KEY = 'giant-timer:v1'; // key kept stable; schema version lives in `version`
-export const VERSION = 2;
+export const VERSION = 3;
 
 export function defaults() {
   return {
@@ -18,6 +18,9 @@ export function defaults() {
     sound: true,
     vibration: true,
     run: null, // {dayIndex, startedAt, pausedAt, pausedTotalMs} — epoch ms (Date.now)
+    weight: 20,  // kg, sent with every log entry
+    logUrl: '',  // user's Apps Script web app URL (REQ-LOG-*); stays on the device
+    outbox: [],  // log entries not yet confirmed by the script (see log.js)
   };
 }
 
@@ -27,13 +30,15 @@ const isReps = (r) => isNum(r) || (Array.isArray(r) && r.length > 0 && r.every(i
 function valid(s) {
   return s && s.version === VERSION && isNum(s.totalMin) && isNum(s.week) &&
     Array.isArray(s.days) && s.days.length === 3 &&
-    ['reps', 'none'].includes(s.progression) &&
+    ['reps', 'none'].includes(s.progression) && isNum(s.weight) &&
+    typeof s.logUrl === 'string' && Array.isArray(s.outbox) &&
     s.days.every((d) => d && isReps(d.reps) && isNum(d.sets) && isNum(d.workSec));
 }
 
 // MIGRATIONS[n] upgrades schema n → n+1.
 const MIGRATIONS = {
   1: (s) => ({ ...s, version: 2, presetId: 'custom', progression: 'reps' }),
+  2: (s) => ({ ...s, version: 3, weight: 20, logUrl: '', outbox: [] }),
 };
 
 function migrate(s) {

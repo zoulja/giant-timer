@@ -112,6 +112,13 @@ h2 { color: #bb86fc; font-size: 1.1rem; margin: 0 0 12px; }
 .settings { margin-top: 24px; background: #1e1e1e; border-radius: 16px; padding: 16px; }
 .toggle { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; padding: 8px 0; }
 .toggle input { width: 24px; height: 24px; accent-color: #bb86fc; }
+.field { display: block; color: #a0a0a0; padding: 8px 0; }
+.field input {
+  display: block; width: 100%; margin-top: 6px; min-height: 48px; border: 1px solid #2a2a2a; border-radius: 12px;
+  background: #121212; color: #e0e0e0; font-size: 1rem; padding: 0 12px;
+}
+.outbox { display: flex; align-items: center; gap: 12px; margin-top: 8px; color: #cf6679; }
+.outbox .btn { flex: 0 0 auto; min-height: 44px; padding: 0 16px; font-size: 1rem; }
 
 /* Modal + snackbar */
 .modal {
@@ -121,6 +128,16 @@ h2 { color: #bb86fc; font-size: 1.1rem; margin: 0 0 12px; }
 .modal-box { background: #1e1e1e; border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; text-align: center; }
 .modal-box p { font-size: 1.1rem; margin: 0 0 18px; }
 .modal-actions { display: flex; gap: 10px; }
+.done-sets { display: flex; align-items: center; justify-content: space-between; color: #a0a0a0; margin-bottom: 12px; }
+.mini-stepper { display: flex; align-items: center; gap: 10px; }
+.mini-stepper b { min-width: 2ch; font-size: 1.4rem; color: #fff; font-variant-numeric: tabular-nums; }
+.mini-stepper button {
+  width: 48px; height: 48px; border: none; border-radius: 12px; background: #2a2a2a; color: #bb86fc;
+  font-size: 1.5rem; font-weight: bold; touch-action: manipulation;
+}
+.mini-stepper button:disabled { opacity: 0.35; }
+.hint { color: #a0a0a0; font-size: 0.9rem !important; }
+.hint:empty { display: none; }
 .snackbar {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 420px;
   background: #2a2a2a; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center;
