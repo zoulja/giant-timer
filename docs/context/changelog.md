@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, source, affected IDs.
 
+## 2026-12-01 (script formulas)
+- Test row showed #ERROR! in F/H: `setValues` parses formulas in the sheet locale (ru needs `;`) →
+  script writes `=D*E` / `=F*G` without separators (REQ-LOG-1).
+
+## 2026-12-01 (script scope)
+- Setup: Google asked for access to all spreadsheets → script declares `@OnlyCurrentDoc` (REQ-LOG-6).
+
 ## 2026-12-01 (repo workflow)
 - User got collaborator access to the friend's repo; changes go straight to `main` → REQ-META-14.
   Local folder linked to `origin` (git init + fetch, working tree kept).

@@ -37,6 +37,8 @@ digits-and-dashes ladder, so it cannot be used to inject formulas.
 
 ## Script
 ```js
+/** @OnlyCurrentDoc */
+// ^ limits the script's access to this spreadsheet only (not all of the user's sheets).
 // Giant Timer → Google Sheets logger. Receives one workout as JSON (text/plain POST).
 const SHEET = 'Giant';
 
@@ -66,9 +68,11 @@ function doPost(e) {
       new Date(y, m - 1, day), d.week, d.day,
       ladder ? `'${d.reps}` : d.reps, // apostrophe: keep "3-4-5" as text, not a date
       d.sets,
-      ladder ? d.total : `=IF(E${r}="","",D${r}*E${r})`,
+      // Formulas without argument separators: setValues parses them in the sheet's locale,
+      // where "," may be invalid (e.g. Russian uses ";").
+      ladder ? d.total : `=D${r}*E${r}`,
       d.weight,
-      `=IF(F${r}="","",F${r}*G${r})`,
+      `=F${r}*G${r}`,
     ]]);
 
     seen.push(d.id);

@@ -68,3 +68,7 @@ a preflight); the response is readable, so success is confirmed, and ids make re
 
 **D-20: Ladders in the sheet as text `3-4-5` + exact total in F.** Low priority for the user; costs
 no UI and keeps partial ladders correct, while plain days keep the sheet's `D*E` formula.
+
+**D-21: Sheet formulas without argument separators.** `Range.setValues` parses `=...` strings in the
+spreadsheet locale, so `IF(a,b,c)` breaks in locales using `;`. `=D2*E2` is locale-neutral; the
+`IF` empty-guard is not needed because every written row is complete.

@@ -90,7 +90,7 @@ Only the rep numbers (facts) are used.
 | REQ-LOG-3 | Transport: user's Apps Script web app (`docs/sheets-setup.md`); `fetch` POST JSON as `text/plain` (no CORS preflight); success = response `ok` or `dup`. No OAuth, no Google Cloud project. | done |
 | REQ-LOG-4 | Offline-safe: entries go to persisted `outbox` first and are removed only after success; resend on load, on `online`, on URL change and by «Отправить» in settings («Не отправлено в таблицу: N»). Each entry has an `id`; the script ignores repeated ids (no duplicates on retry). | done |
 | REQ-LOG-5 | Settings: «Рабочий вес, кг» (persisted in localStorage, default 20, changed rarely, shown in the timer panel per REQ-TIMER-1) and «Ссылка на скрипт Google-таблицы». The URL lives only in localStorage: never in code, docs or the repo (the repo is public). | done |
-| REQ-LOG-6 | The script validates input (ISO date, numbers, ladder = digits and dashes) so the public URL cannot inject formulas; responds `bad` otherwise. | done |
+| REQ-LOG-6 | The script validates input (ISO date, numbers, ladder = digits and dashes) so the public URL cannot inject formulas; responds `bad` otherwise. Declares `@OnlyCurrentDoc` so its OAuth scope covers only the bound spreadsheet. | done |
 
 ## PWA
 | ID | Requirement | Status |
