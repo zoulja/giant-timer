@@ -3,6 +3,10 @@
 Offline PWA interval timer for a 30-minute "max sets of X reps" workout (3-day program, X grows
 weekly). Vanilla HTML/CSS/JS, no build. Requirements and design: [`docs/context/`](docs/context/INDEX.md).
 
+## Workout log in Google Sheets
+Optional: «В таблицу» on the done screen appends the workout to your own Google Sheet.
+Setup (once, ~10 min): [`docs/sheets-setup.md`](docs/sheets-setup.md).
+
 ## Run locally
 Requires only Node.js 18+ (same commands on Windows, Linux, macOS):
 ```sh

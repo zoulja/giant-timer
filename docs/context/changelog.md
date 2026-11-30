@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, source, affected IDs.
 
+## 2026-12-01 (setup guide)
+- User: clear, short setup guide for the app ↔ sheet link → `docs/sheets-setup.md` rewritten (steps, per-device
+  connection, script updates, troubleshooting), linked from README; script answers `no sheet` (REQ-LOG-6).
+
 ## 2026-12-01 (script formulas)
 - Test row showed #ERROR! in F/H: `setValues` parses formulas in the sheet locale (ru needs `;`) →
   script writes `=D*E` / `=F*G` without separators (REQ-LOG-1).

@@ -1,39 +1,63 @@
-# Google Sheets log: setup (REQ-LOG-*)
+# Google Sheets log: setup guide (REQ-LOG-*)
 
-The timer appends one row per saved workout to the user's own Google Sheet through a small
-Apps Script web app bound to that sheet. No Google Cloud project, no sign-in inside the app.
-The script URL is entered in the app's settings and stays on the device: never commit it.
+After a workout, the «В таблицу» button on the «Готово!» screen adds one row to **your own** Google
+Sheet. The link goes through a small script attached to the sheet (Google Apps Script). Setup takes
+about 10 minutes and is done once per sheet; after that, each device only needs the link.
 
-## Expected sheet layout
-Sheet (tab) name `Giant` (change `SHEET` below if different). Row 1 = headers, data from row 2:
+Menu names below are as in Russian-language Google (English in parentheses).
 
-| Col | Header | Written by the script |
-|---|---|---|
-| A | Дата | date of the workout (date value) |
-| B | Неделя | week number |
-| C | День | day 1–3 |
-| D | Повторы | reps per set; a ladder as text `3-4-5` |
-| E | Подходов | sets actually done |
-| F | Всего повторений | formula `=D*E`; a ladder gets the exact total as a number |
-| G | Рабочий вес (кг) | weight from the app settings |
-| H | Суммарный вес (кг) | formula `=F*G` |
+## 1. Prepare the sheet
+1. Create a Google Sheet (or use an existing one). Name the tab at the bottom **`Giant`**.
+2. Put headers in row 1, columns A–H, in exactly this order (the script writes by position):
 
-The new row is placed right under the last filled cell of column A; formats and dropdowns are
-copied from the row above. If the data is a Sheets "table", check once that the new row joined it
-(if not, drag the table's bottom edge).
+   | A | B | C | D | E | F | G | H |
+   |---|---|---|---|---|---|---|---|
+   | Дата | Неделя | День | Повторы | Подходов | Всего повторений | Рабочий вес (кг) | Суммарный вес (кг) |
 
-## Steps
-1. Open the sheet → switch from view-only to editing → **Extensions → Apps Script**.
-2. Replace the editor content with the script below, save.
-3. **Deploy → New deployment** → type **Web app**; *Execute as*: **Me**; *Who has access*: **Anyone**
-   → Deploy → allow access (Google warns "app isn't verified": **Advanced → Go to …**).
-4. Copy the **Web app URL** (`https://script.google.com/macros/s/…/exec`) into the app:
-   «Настройки → Ссылка на скрипт Google-таблицы».
-5. After editing the script later: **Deploy → Manage deployments → Edit → Version: New version**
-   (keeps the same URL).
+   The script fills A–E and G; F (`=D*E`) and H (`=F*G`) are formulas it writes itself. A ladder
+   (e.g. GIANT 2.0) goes into D as text `3-4-5`, with the exact total as a number in F.
+   Each new row copies the formatting of the row above it.
 
-Anyone who has the URL can append rows (not read them). The script accepts only numbers and a
-digits-and-dashes ladder, so it cannot be used to inject formulas.
+## 2. Add the script
+1. If the sheet shows «Только просмотр» (View only), switch to **Редактирование** (Editing).
+2. **Расширения → Apps Script** (Extensions → Apps Script).
+3. In the editor, select all (Ctrl+A) and replace it with the [script](#script) below. Save (Ctrl+S).
+
+## 3. Publish it as a web app
+1. **Развернуть → Новое развертывание** (Deploy → New deployment) → gear icon → **Веб-приложение** (Web app).
+2. **Запуск от имени** (Execute as): **Я** (Me). **У кого есть доступ** (Who has access): **Все** (Anyone).
+   Not «Все, у кого есть аккаунт Google»: with that the timer cannot write.
+3. **Развернуть** (Deploy) → **Предоставить доступ** (Authorize access) → choose your account.
+4. «Google hasn't verified this app» is expected for a personal script whose developer is you:
+   **Advanced → Go to … (unsafe) → Allow**. The script asks access to **this sheet only**.
+5. Copy the **web app URL** (`https://script.google.com/macros/s/…/exec`).
+
+Keep the URL private: anyone who has it can add rows to the sheet (but not read it). Do not post it
+in chats or commit it.
+
+## 4. Connect the timer
+On each device you train with (phone, installed app, computer — each keeps its own settings):
+1. Open the timer → **Настройки** → paste the URL into «Ссылка на скрипт Google-таблицы».
+2. Check «Рабочий вес, кг».
+3. Test (optional, on a computer so the phone's program stays intact): «Общее время» 1, «Количество
+   подходов» 1, «Длительность подхода» 5 → **Старт** → wait for «Готово!» → **В таблицу**.
+   Expect «Записано в таблицу» and a new row; delete the test row afterwards.
+
+No internet after a workout? The entry waits on the device («Не отправлено в таблицу: N» in
+settings) and is sent automatically later, or with «Отправить». It is never written twice.
+
+## Changing the script later
+Edit, save, then **Развернуть → Управление развертываниями → ✏️ → Версия: Новая версия → Развернуть**
+(Deploy → Manage deployments → Edit → New version). The URL stays the same. Without this step the old
+code keeps running.
+
+## Troubleshooting
+| Symptom | Fix |
+|---|---|
+| «Нет связи с таблицей — отправлю позже» while online | Access must be **Все** (Anyone); URL must end with `/exec`; the tab must be named `Giant` (or change `SHEET` in the script) |
+| `#ERROR!` in F or H | Old script version: replace it with the one below and publish a **new version** |
+| Date looks one day off | The date is the device's local date at the workout start; check the phone's time zone |
+| Row lands outside a Sheets "table" | Drag the table's bottom edge over the new rows once |
 
 ## Script
 ```js
@@ -58,6 +82,7 @@ function doPost(e) {
     if (seen.includes(d.id)) return out('dup');
 
     const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+    if (!sh) return out('no sheet ' + SHEET);
     const colA = sh.getRange('A:A').getValues();
     let last = colA.length;
     while (last > 1 && colA[last - 1][0] === '') last--;

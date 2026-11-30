@@ -13,13 +13,12 @@ _Last updated: 2026-12-01._
   Pages redeploys). Sheet log (`giant-v3`) pushed 2026-12-01.
 - Desktop Chrome check (2026-12-01, local server): done screen with sets stepper, «В таблицу» →
   outbox on failure («Не отправлено: 1») → resend success with a mocked `ok`; no console errors.
+- Sheet log verified end-to-end 2026-11-30 (desktop Chrome → user's Apps Script → own test sheet): row
+  with date, week, day, reps, sets, weight and working formulas F/H. Date = device-local start date.
 - **Not verified on a device**: sound, vibration, wake lock, SW install/offline.
 
 ## Next steps (agreed with the user)
-0. Sheet log: user sets up the Apps Script per
-   `docs/sheets-setup.md` (tab `Giant`), pastes the URL into settings, saves a test workout, checks:
-   row lands inside the sheet's table, date/dropdowns/formulas F,H correct, no duplicate on retry.
-   Not yet tested against a real Apps Script (reading the CORS response is expected to work).
+0. Sheet log: paste the script URL into the timer settings on the phone; first real workout → check the row.
 1. Install on Android: Chrome → ⋮ → «Установить приложение». Then run acceptance checks on device:
    signals, wake lock, background/reload correctness, airplane-mode launch (REQ-PWA-5).
 2. Manual browser pass over the UI (preset apply/undo, ladders, week done, done screen).
