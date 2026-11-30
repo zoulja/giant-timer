@@ -1,0 +1,129 @@
+/* Base look of the original prototype (REQ-UI-1): dark theme, big steppers, check rows. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 16px 96px;
+  margin: 0;
+  min-height: 100vh;
+  overscroll-behavior: contain;
+}
+body > * { width: 100%; max-width: 420px; }
+[hidden] { display: none !important; }
+h1 { color: #bb86fc; font-size: 1.4rem; margin: 0; }
+h2 { color: #bb86fc; font-size: 1.1rem; margin: 0 0 12px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.badge { background: #2a2a2a; color: #03dac6; border-radius: 999px; padding: 6px 12px; font-weight: bold; }
+
+/* Program (preset) picker */
+.program { display: flex; align-items: center; gap: 10px; color: #a0a0a0; margin-bottom: 12px; }
+.program select {
+  flex: 1; min-height: 48px; border: 1px solid #2a2a2a; border-radius: 12px; background: #1e1e1e;
+  color: #e0e0e0; font-size: 1rem; padding: 0 12px;
+}
+.program select:disabled { opacity: 0.4; }
+
+/* Day tabs */
+.tabs { display: flex; gap: 6px; background: #1e1e1e; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+.tabs button {
+  flex: 1; border: none; border-radius: 10px; padding: 12px 0; font-size: 1rem; font-weight: bold;
+  background: transparent; color: #a0a0a0; touch-action: manipulation;
+}
+.tabs button.active { background: #bb86fc; color: #121212; }
+.tabs button:disabled:not(.active) { opacity: 0.4; }
+
+/* Timer panel */
+.timer { position: relative; background: #1e1e1e; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 18px; }
+.remaining { font-size: 4.5rem; font-weight: bold; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.set-info { color: #a0a0a0; font-size: 1.05rem; margin-top: 4px; }
+.phase { font-size: 1.5rem; font-weight: bold; margin: 8px 0 14px; color: #a0a0a0; font-variant-numeric: tabular-nums; }
+.phase.work { color: #03dac6; }
+.phase.rest, .phase.prep { color: #bb86fc; }
+.phase.done { color: #03dac6; }
+.countdown {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(18, 18, 18, 0.88); border-radius: 16px; font-size: 9rem; font-weight: bold; color: #03dac6;
+  pointer-events: none;
+}
+.timer-buttons { display: flex; gap: 10px; }
+
+.btn {
+  flex: 1; min-height: 56px; border: none; border-radius: 14px; background: #2a2a2a; color: #e0e0e0;
+  font-size: 1.1rem; font-weight: bold; touch-action: manipulation; cursor: pointer;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; }
+.btn.primary { background: #bb86fc; color: #121212; }
+.btn.danger { background: #3a1f25; color: #cf6679; }
+.btn.wide { width: 100%; margin-top: 16px; color: #03dac6; }
+
+/* Steppers */
+.controls { width: 100%; }
+.control { margin-bottom: 18px; }
+.control > label { display: block; margin-bottom: 8px; font-size: 0.95rem; color: #a0a0a0; }
+.stepper { display: flex; align-items: stretch; gap: 10px; }
+.stepper button {
+  flex: 0 0 auto; width: 72px; height: 72px; border: none; border-radius: 16px; background: #2a2a2a;
+  color: #bb86fc; font-size: 2rem; font-weight: bold; line-height: 1; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: background 0.08s, transform 0.08s;
+}
+.stepper button:active { background: #bb86fc; color: #121212; transform: scale(0.95); }
+.stepper button:disabled { opacity: 0.35; }
+.stepper .value {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 72px;
+  background: #1e1e1e; border: 1px solid #2a2a2a; border-radius: 16px; font-size: 1.75rem;
+  font-weight: bold; color: #fff; user-select: none; -webkit-user-select: none;
+}
+
+/* Schedule list */
+#results { margin-top: 8px; }
+.result-item {
+  background: #1e1e1e; padding: 14px; margin-bottom: 8px; border-radius: 10px; border-left: 4px solid #bb86fc;
+  display: flex; justify-content: space-between; align-items: center; font-size: 1rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s, opacity 0.2s;
+  user-select: none; -webkit-user-select: none;
+}
+.result-item span:first-child { color: #a0a0a0; display: flex; align-items: center; gap: 8px; }
+.result-item span:last-child { font-weight: bold; color: #bb86fc; }
+.result-item.interval { cursor: pointer; touch-action: manipulation; }
+.result-item.interval:active { transform: scale(0.98); }
+.result-item.selected { background: #1f3d3a; border-left-color: #03dac6; }
+.result-item.selected span:first-child { color: #e0e0e0; }
+.result-item.selected span:last-child { color: #03dac6; }
+.result-item.done { background: #171717; border-left-color: #3a3a3a; opacity: 0.55; }
+.result-item.done span { color: #666 !important; text-decoration: line-through; }
+.result-item.done .check { border-color: #3a3a3a; color: transparent; }
+.result-item .check {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; border: 2px solid #555; font-size: 0.8rem; color: transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s; flex: 0 0 auto;
+}
+.result-item.selected .check { background: #03dac6; border-color: #03dac6; color: #121212; }
+.result-item.rest { border-left-color: #bb86fc; }
+.result-item.error { border-left-color: #cf6679; color: #cf6679; }
+
+/* Settings */
+.settings { margin-top: 24px; background: #1e1e1e; border-radius: 16px; padding: 16px; }
+.toggle { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; padding: 8px 0; }
+.toggle input { width: 24px; height: 24px; accent-color: #bb86fc; }
+
+/* Modal + snackbar */
+.modal {
+  position: fixed; inset: 0; max-width: none; background: rgba(0, 0, 0, 0.7);
+  display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10;
+}
+.modal-box { background: #1e1e1e; border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; text-align: center; }
+.modal-box p { font-size: 1.1rem; margin: 0 0 18px; }
+.modal-actions { display: flex; gap: 10px; }
+.snackbar {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 420px;
+  background: #2a2a2a; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; z-index: 11; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+.snackbar button { background: none; border: none; color: #03dac6; font-weight: bold; font-size: 1rem; padding: 8px; }

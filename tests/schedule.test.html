@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>calcSchedule tests</title>
+  <style>body { font: 14px monospace; background: #121212; color: #e0e0e0; padding: 16px; } .FAIL { color: #cf6679; } .PASS { color: #03dac6; }</style>
+</head>
+<body>
+  <pre id="out"></pre>
+  <script type="module">
+    import { run } from './schedule.test.js';
+    const out = document.getElementById('out');
+    run((line) => { out.innerHTML += `<span class="${line.slice(0, 4)}">${line}</span>\n`; });
+  </script>
+</body>
+</html>

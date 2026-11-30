@@ -1,0 +1,7 @@
+# Local helper files, never committed (see docs/context/architecture.md)
+.local/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
